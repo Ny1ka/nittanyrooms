@@ -9,7 +9,7 @@
 
 A visual study-room finder for **Penn State University Park**. Pick a building on a 3D campus map, see which rooms are open right now and for how long, and continue to the **official Penn State reservation page** for that exact room.
 
-**Live:** https://nittanyrooms.vercel.app
+**Live:** https://nittanyrooms.com
 
 > **Inspired by [illiniSpots](https://illinispots.com)** ([github.com/plon/illinispots](https://github.com/plon/illinispots)), made by [plon](https://github.com/plon) for UIUC. Nittany Rooms brings the same idea to Penn State University Park with its own code and design.
 
