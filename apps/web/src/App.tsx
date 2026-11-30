@@ -33,7 +33,7 @@ function useMedia(query: string): boolean {
 }
 
 const SHEET_PEEK = 0.45; // fraction of viewport height: header + several listings, map still visible
-const SHEET_OPEN = 0.88; // fraction of viewport height
+const SHEET_OPEN = 0.7; // fraction of viewport height: a little more list, map still visible above
 
 export function App() {
   const { route, params } = useRoute();
