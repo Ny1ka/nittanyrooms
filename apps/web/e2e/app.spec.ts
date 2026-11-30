@@ -407,3 +407,29 @@ test.describe('closing soon', () => {
     await expect(page.getByRole('button', { name: /Pattee and Paterno Libraries/ })).toContainText('Closing soon');
   });
 });
+
+test.describe('show map setting', () => {
+  test('turning the map off shows just the listings, and it stays off after reload', async ({ page, api: _ }) => {
+    await page.goto('/');
+    await expect(page.getByRole('region', { name: 'Campus map', exact: true })).toHaveCount(1);
+    await page.getByRole('button', { name: 'More' }).click();
+    await page.getByRole('switch', { name: 'Show map' }).click();
+    await expect(page.getByRole('region', { name: 'Campus map', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Pattee and Paterno Libraries/ })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('region', { name: 'Campus map', exact: true })).toHaveCount(0);
+  });
+});
+
+test.describe('mobile sheet height', () => {
+  test('@mobile collapsed sheet shows several listings while the map stays visible', async ({ page, api: _ }) => {
+    await page.goto('/');
+    const vh = page.viewportSize()!.height;
+    const third = page.getByRole('button', { name: /Architecture and Landscape Architecture Library/ });
+    const box = await third.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(vh); // third building row fully visible without expanding
+    const sheet = await page.getByRole('complementary', { name: 'Study rooms' }).boundingBox();
+    expect(sheet!.y).toBeGreaterThan(vh * 0.4); // map still has the top part of the screen
+  });
+});

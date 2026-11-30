@@ -11,6 +11,7 @@ import { buildingCounts, useDemo } from './lib/availability';
 import { buildings, getBuilding, openSpaces } from './lib/data';
 import { useLiveLibcal } from './lib/live';
 import { navigate, useRoute } from './lib/router';
+import { useMapEnabled } from './lib/prefs';
 import { useThemePref } from './lib/theme';
 import { useSelectedTime } from './lib/time';
 import { BuildingPanel } from './views/BuildingPanel';
@@ -31,8 +32,8 @@ function useMedia(query: string): boolean {
   );
 }
 
-const SHEET_PEEK = 150; // px: handle + header row + first list row
-const SHEET_OPEN = 0.7; // fraction of viewport height
+const SHEET_PEEK = 0.45; // fraction of viewport height: header + several listings, map still visible
+const SHEET_OPEN = 0.88; // fraction of viewport height
 
 export function App() {
   const { route, params } = useRoute();
@@ -61,6 +62,8 @@ export function App() {
   const live = useLiveLibcal(sel.date, sel.now);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const isDesktop = useMedia('(min-width: 768px)');
+  const [mapOn] = useMapEnabled();
+  const sheet = mapOn && !isDesktop;
   const [sheetOpen, setSheetOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -87,7 +90,7 @@ export function App() {
     if (selectedId) setSheetOpen(true);
   }, [selectedId, roomId]);
 
-  const bottomPadding = isDesktop ? 0 : sheetOpen ? Math.round(window.innerHeight * SHEET_OPEN) : SHEET_PEEK;
+  const bottomPadding = !sheet ? 0 : Math.round(window.innerHeight * (sheetOpen ? SHEET_OPEN : SHEET_PEEK));
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden md:flex-row">
@@ -96,10 +99,14 @@ export function App() {
       </a>
       <aside
         aria-label="Study rooms"
-        className="fixed inset-x-0 bottom-0 z-20 flex flex-col overflow-hidden rounded-t-sheet border-t border-line bg-surface shadow-float transition-[height] duration-200 ease-out md:static md:z-auto md:h-full md:w-[460px] xl:w-[500px] md:shrink-0 md:rounded-none md:border-t-0 md:border-r md:shadow-none"
-        style={isDesktop ? undefined : { height: sheetOpen ? `${SHEET_OPEN * 100}dvh` : SHEET_PEEK }}
+        className={
+          mapOn
+            ? 'fixed inset-x-0 bottom-0 z-20 flex flex-col overflow-hidden rounded-t-sheet border-t border-line bg-surface shadow-float transition-[height] duration-200 ease-out md:static md:z-auto md:h-full md:w-[460px] xl:w-[500px] md:shrink-0 md:rounded-none md:border-t-0 md:border-r md:shadow-none'
+            : 'mx-auto flex h-full w-full max-w-3xl flex-col overflow-hidden bg-surface md:border-x md:border-line'
+        }
+        style={sheet ? { height: `${(sheetOpen ? SHEET_OPEN : SHEET_PEEK) * 100}dvh` } : undefined}
       >
-        {!isDesktop && (
+        {sheet && (
           <button
             type="button"
             onClick={() => setSheetOpen((o) => !o)}
@@ -145,6 +152,7 @@ export function App() {
         </div>
       </aside>
 
+      {mapOn && (
       <section aria-label="Campus map" className="fixed inset-0 md:relative md:flex-1">
         <Suspense fallback={<div className="absolute inset-0 bg-bg" />}>
           <MapView
@@ -161,6 +169,7 @@ export function App() {
         </Suspense>
         <Legend />
       </section>
+      )}
     </div>
   );
 }

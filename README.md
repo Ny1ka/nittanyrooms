@@ -56,7 +56,7 @@ Choosing a building shows its **building hours** in small text, for example "Ope
 
 - **Filters:** Open now, Accessible, **Free until**, **Available for at least**, group size, sort by distance.
 - **Date and time:** check any time in Penn State's two-week booking window.
-- **Settings (⋯):** Appearance (Light / Dark / Auto), Important notes on how data is sourced, Data updates, Report wrong info. The GitHub icon next to it opens the source code.
+- **Settings (⋯):** Appearance (Light / Dark / Auto), **Show map** (turn it off for a list-only view that doesn't load the map), Important notes on how data is sourced, Data updates, Report wrong info. The GitHub icon next to it opens the source code.
 
 ### Open study spaces
 

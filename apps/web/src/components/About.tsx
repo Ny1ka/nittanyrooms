@@ -1,5 +1,6 @@
 import { DateTime } from 'luxon';
 import { sources } from '../lib/data';
+import { useMapEnabled } from '../lib/prefs';
 import type { ThemePref } from '../lib/theme';
 
 const REPO = 'https://github.com/Ny1ka/nittanyrooms';
@@ -7,6 +8,7 @@ const h = 'text-[11px] font-semibold tracking-wide text-subtle uppercase';
 
 /** Settings + provenance, like illiniSpots' footer panel, kept short. */
 export function About({ pref, setPref, liveCheckedAt }: { pref: ThemePref; setPref: (p: ThemePref) => void; liveCheckedAt: number | null }) {
+  const [mapOn, setMapOn] = useMapEnabled();
   const roomsChecked = sources.find((s) => s.id === 'psu-libcal-up-spaces')?.retrievedAt;
   return (
     <section aria-label="About and settings" className="space-y-4 text-xs text-muted">
@@ -27,6 +29,23 @@ export function About({ pref, setPref, liveCheckedAt }: { pref: ThemePref; setPr
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className={h}>Map</h2>
+          <p className="mt-0.5 text-[11px] text-subtle">{mapOn ? 'Showing the 3D campus map' : 'List only (map not loaded)'}</p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={mapOn}
+          aria-label="Show map"
+          onClick={() => setMapOn(!mapOn)}
+          className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${mapOn ? 'bg-accent' : 'bg-surface-3'}`}
+        >
+          <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform ${mapOn ? 'translate-x-5' : 'translate-x-0.5'}`} />
+        </button>
       </div>
 
       <details className="group">
