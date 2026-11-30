@@ -20,7 +20,7 @@ export function buildIcs(e: CalEvent, now = Date.now()): string {
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${e.uid}@nittanyrooms.vercel.app`,
+    `UID:${e.uid}@nittanyrooms.com`,
     `DTSTAMP:${utc(now)}`,
     `DTSTART:${utc(e.start)}`,
     `DTEND:${utc(e.end)}`,

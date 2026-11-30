@@ -16,7 +16,9 @@ export async function GET(request: Request): Promise<Response> {
   if (!env.CRON_SECRET || request.headers.get('authorization') !== `Bearer ${env.CRON_SECRET}`) return json({ error: 'unauthorized' }, 401);
   const redis = redisFromEnv(env);
   if (!redis || !env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY) return json({ error: 'push-not-configured' }, 503);
-  const site = env.SITE_URL || 'https://nittanyrooms.vercel.app';
+  // Canonical origin (nittanyrooms.com redirects to www). Notification links must
+  // open the same origin where alerts and favorites are stored.
+  const site = env.SITE_URL || 'https://www.nittanyrooms.com';
   webpush.setVapidDetails(site, env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
   const result = await checkWatches(
     redis,

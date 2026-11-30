@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://nittanyrooms.vercel.app">
+  <a href="https://nittanyrooms.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="nittany-rooms-design/logo/readme-header-dark.png">
       <img src="nittany-rooms-design/logo/readme-header-light.png" alt="Nittany Rooms" width="420">

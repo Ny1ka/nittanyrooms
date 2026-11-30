@@ -20,7 +20,7 @@ jobs:
       - name: Check watches
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://nittanyrooms.vercel.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://www.nittanyrooms.com' }}
         run: |
           if [ -z "$CRON_SECRET" ]; then
             echo "CRON_SECRET not set; server push alerts are not configured yet. Skipping."
