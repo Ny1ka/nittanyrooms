@@ -44,7 +44,7 @@ export function About({ pref, setPref, liveCheckedAt }: { pref: ThemePref; setPr
           onClick={() => setMapOn(!mapOn)}
           className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${mapOn ? 'bg-accent' : 'bg-surface-3'}`}
         >
-          <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform ${mapOn ? 'translate-x-5' : 'translate-x-0.5'}`} />
+          <span aria-hidden="true" className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform ${mapOn ? 'translate-x-5' : 'translate-x-0'}`} />
         </button>
       </div>
 
